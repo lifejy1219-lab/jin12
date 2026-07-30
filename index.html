@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>부산맑은물범시민대책위원회 - 깨끗하고 안전한 부산의 물</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Noto Sans KR -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                    },
+                    colors: {
+                        water: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#075985',
+                            800: '#0c4a6e',
+                            900: '#0a3651',
+                        },
+                        eco: {
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .bg-water-gradient {
+            background: linear-gradient(135deg, #075985 0%, #0284c7 50%, #0d9488 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        .custom-shadow {
+            box-shadow: 0 10px 30px -5px rgba(2, 132, 199, 0.15);
+        }
+    </style>
+</head>
+<body class="font-sans bg-slate-50 text-slate-800 antialiased selection:bg-water-500 selection:text-white">
+
+    <!-- TOP ANNOUNCEMENT BAR -->
+    <div class="bg-water-900 text-water-100 text-xs sm:text-sm py-2 px-4 text-center flex justify-between items-center max-w-full overflow-hidden">
+        <div class="container mx-auto flex justify-between items-center">
+            <p class="truncate"><span class="bg-water-500 text-white text-xs px-2 py-0.5 rounded-full mr-2 font-bold">공지</span> 부산시민 30년 숙원, 청정상수원 확보 및 낙동강 수질개선을 위해 함께합니다!</p>
+            <a href="https://blog.naver.com/busanwater322" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center text-xs text-water-200 hover:text-white transition">
+                <i class="fa-solid font-bold fa-blog text-green-400 mr-1.5"></i> 부산수돗물 정보센터 블로그
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px] ml-1"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- MAIN NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-100 shadow-sm transition-all duration-300" id="mainHeader">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- LOGO -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-water-gradient flex items-center justify-center text-white text-xl shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-extrabold text-slate-900 tracking-tight leading-none">부산맑은물<span class="text-water-500">범시민대책위원회</span></span>
+                        <span class="text-[11px] font-medium text-slate-500 tracking-wider">BUSAN CITIZEN COMMITTEE FOR CLEAN WATER</span>
+                    </div>
+                </a>
+
+                <!-- DESKTOP NAV -->
+                <nav class="hidden lg:flex items-center gap-8 font-medium text-slate-700 text-sm">
+                    <a href="#about" class="hover:text-water-500 transition-colors">위원회 소개</a>
+                    <a href="#reality" class="hover:text-water-500 transition-colors">낙동강 현황</a>
+                    <a href="#projects" class="hover:text-water-500 transition-colors">주요 사업</a>
+                    <a href="#academy" class="hover:text-water-500 transition-colors">시민아카데미</a>
+                    <a href="#timeline" class="hover:text-water-500 transition-colors">활동 성과</a>
+                    <a href="#info-center" class="hover:text-water-500 transition-colors">수돗물정보센터</a>
+                </nav>
+
+                <!-- HEADER ACTION BUTTONS -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button onclick="openModal('joinModal')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition">
+                        <i class="fa-solid fa-user-plus mr-1"></i> 시민참여
+                    </button>
+                    <button onclick="openModal('petitionModal')" class="bg-water-500 hover:bg-water-600 text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl shadow-md shadow-water-500/20 hover:shadow-lg transition">
+                        <i class="fa-solid fa-signature mr-1"></i> 서명 및 지지
+                    </button>
+                </div>
+
+                <!-- MOBILE MENU BUTTON -->
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- MOBILE MENU CONTAINER -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
+            <a href="#about" class="block py-2 text-slate-700 font-medium hover:text-water-500">위원회 소개</a>
+            <a href="#reality" class="block py-2 text-slate-700 font-medium hover:text-water-500">낙동강 현황</a>
+            <a href="#projects" class="block py-2 text-slate-700 font-medium hover:text-water-500">주요 사업</a>
+            <a href="#academy" class="block py-2 text-slate-700 font-medium hover:text-water-500">시민아카데미</a>
+            <a href="#timeline" class="block py-2 text-slate-700 font-medium hover:text-water-500">활동 성과</a>
+            <a href="#info-center" class="block py-2 text-slate-700 font-medium hover:text-water-500">수돗물정보센터</a>
+            <div class="pt-4 border-t border-slate-100 flex flex-col gap-2">
+                <a href="https://blog.naver.com/busanwater322" target="_blank" class="w-full text-center py-2.5 bg-green-500 text-white rounded-xl font-medium text-sm">
+                    <i class="fa-solid fa-blog mr-1"></i> 부산수돗물정보센터 블로그
+                </a>
+                <button onclick="openModal('petitionModal')" class="w-full text-center py-2.5 bg-water-500 text-white rounded-xl font-medium text-sm">
+                    <i class="fa-solid fa-signature mr-1"></i> 맑은물 서명운동 참여
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative bg-water-gradient text-white py-20 lg:py-28 overflow-hidden">
+        <!-- Background Pattern Decor -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-white blur-3xl"></div>
+            <div class="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full bg-teal-300 blur-3xl"></div>
+        </div>
+
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 text-water-100 px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium mb-6">
+                    <i class="fa-solid fa-water-ladder text-teal-300"></i> 부산시민 맑은물 확보 범시민 연대
+                </div>
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-tight mb-6">
+                    안전하고 깨끗한 물,<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-200 to-sky-100">부산의 미래</span>를 다지는 약속입니다.
+                </h1>
+                <p class="text-base sm:text-lg text-sky-100 leading-relaxed mb-8 font-normal">
+                    낙동강 수질개선, 취수원 다변화, 그리고 수돗물에 대한 객관적 정보 제공을 위해 부산 시민사회·여성·소비자·환경단체와 전문가가 힘을 모아 실천하고 소통합니다.
+                </p>
+
+                <div class="flex flex-wrap gap-4 mb-12">
+                    <a href="#academy" class="bg-white text-water-700 hover:bg-sky-50 font-bold px-7 py-3.5 rounded-2xl shadow-lg transition transform hover:-translate-y-0.5 text-sm sm:text-base inline-flex items-center gap-2">
+                        <i class="fa-solid fa-graduation-cap text-water-500"></i> 시민아카데미 신청
+                    </a>
+                    <a href="https://blog.naver.com/busanwater322" target="_blank" rel="noopener" class="bg-white/10 hover:bg-white/20 border border-white/30 text-white font-semibold px-6 py-3.5 rounded-2xl transition backdrop-blur-sm text-sm sm:text-base inline-flex items-center gap-2">
+                        <i class="fa-solid fa-newspaper"></i> 정보센터 카드뉴스
+                    </a>
+                </div>
+            </div>
+
+            <!-- KEY STATS CARDS -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 pt-8 border-t border-white/15">
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/10">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-amber-300 mb-1">94%</div>
+                    <div class="text-xs sm:text-sm text-sky-100 font-medium">부산시민 낙동강 표류수 취수율</div>
+                    <div class="text-[11px] text-sky-200 mt-1 opacity-80">양산 지점 중하류 원수 의존</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/10">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-teal-300 mb-1">5,500+</div>
+                    <div class="text-xs sm:text-sm text-sky-100 font-medium">대면 홍보 및 캠페인 참여</div>
+                    <div class="text-[11px] text-sky-200 mt-1 opacity-80">지구의날·환경한마당 등</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/10">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-sky-200 mb-1">670+</div>
+                    <div class="text-xs sm:text-sm text-sky-100 font-medium">시민아카데미 수료 인원</div>
+                    <div class="text-[11px] text-sky-200 mt-1 opacity-80">활동가 및 시민 지속 교육</div>
+                </div>
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/10">
+                    <div class="text-3xl sm:text-4xl font-extrabold text-green-300 mb-1">22,000</div>
+                    <div class="text-xs sm:text-sm text-sky-100 font-medium">온라인 뉴스레터 수신 시민</div>
+                    <div class="text-[11px] text-sky-200 mt-1 opacity-80">매월 객관적 정보 발송</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REALITY & BACKGROUND SECTION -->
+    <section id="reality" class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-water-600 font-bold text-xs sm:text-sm tracking-wider uppercase bg-water-50 px-3.5 py-1.5 rounded-full border border-water-100">낙동강 수질 현황과 당면 과제</span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 mt-4 mb-4">왜 '부산 맑은물 범시민운동'이 필요한가?</h2>
+                <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                    낙동강은 태백 황지에서 발원하여 약 510km를 흐르는 영남의 젖줄입니다. 그러나 부산시민 먹는물의 94%를 차지하는 낙동강 하류 원수는 지속적인 오염 위험에 노출되어 있습니다.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-100 hover:border-water-200 hover:shadow-xl transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">낙동강 녹조와 독소 위험</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        4대강 사업 이후 체류 시간 증가와 기후변화로 여름철마다 대규모 녹조(마이크로시스틴 등)가 발생하여 부산 원수 수질과 생태계를 심각하게 위협하고 있습니다.
+                    </p>
+                    <span class="text-xs font-semibold text-amber-700 bg-amber-50 px-3 py-1 rounded-lg">녹조독소 및 수생태 파괴</span>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-100 hover:border-water-200 hover:shadow-xl transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-vial-circle-check"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">신종 오염물질 발현</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        중상류 공단 및 대도시 배출 오염원으로 인해 미세플라스틱, 과불화화합물(PFAS) 등 '영원한 화학물질'의 복합 노출 오염에 대한 불안감이 고조되고 있습니다.
+                    </p>
+                    <span class="text-xs font-semibold text-rose-700 bg-rose-50 px-3 py-1 rounded-lg">미세플라스틱 & PFAS 대응</span>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-slate-50 rounded-3xl p-8 border border-slate-100 hover:border-water-200 hover:shadow-xl transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-water-100 text-water-600 flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-diagram-project"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">취수원 다변화 추진</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        30년 숙원인 청정상수원 확보를 위해 합천 황강, 창녕 강변여과수 등 영향지역 지자체 및 시민사회와 이해·소통을 통한 민관 거버넌스가 절실합니다.
+                    </p>
+                    <span class="text-xs font-semibold text-water-700 bg-water-50 px-3 py-1 rounded-lg">합천·창녕 지역 소통 및 연대</span>
+                </div>
+            </div>
+
+            <!-- Flow Infographic Banner -->
+            <div class="mt-12 bg-gradient-to-r from-slate-900 to-water-900 rounded-3xl p-8 text-white flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-water-500/20 text-water-300 flex items-center justify-center text-2xl shrink-0">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold">낙동강 수계 탐방 및 현장 활동 지점</h4>
+                        <p class="text-xs text-slate-300 mt-1">태백 황지발원지 → 안동댐 → 합천보 황강·남강 합수부 → 의령·길곡 강변여과수 현장</p>
+                    </div>
+                </div>
+                <a href="#timeline" class="shrink-0 bg-water-500 hover:bg-water-400 text-white font-semibold text-xs sm:text-sm px-5 py-3 rounded-xl transition">
+                    현장 활동 현황보기 <i class="fa-solid fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEY PROJECTS & ACTIVITIES -->
+    <section id="projects" class="py-20 bg-slate-50 border-y border-slate-200">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-water-600 font-bold text-xs sm:text-sm tracking-wider uppercase bg-white px-3.5 py-1.5 rounded-full border border-slate-200">위원회 4대 핵심 사업</span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 mt-4 mb-4">부산 맑은물 확보를 위한 행동</h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    행정, 전문가, 시민단체, 여성·소비자단체와 연대하여 깨끗한 먹는물 확보와 수돗물 가치 확산을 실현합니다.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Program 1 -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-comments"></i>
+                        </div>
+                        <span class="text-xs font-bold text-sky-600 bg-sky-50 px-3 py-1 rounded-full">정책 & 거버넌스</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">1. 범시민대책위 활성화 및 전문가 토론회</h3>
+                    <ul class="space-y-2.5 text-slate-600 text-sm mb-6">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-water-500 mt-1 text-xs"></i>
+                            <span>대통령실, 국정기획위원회, 국회, 환경부 정책 제안서 전달 및 간담회</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-water-500 mt-1 text-xs"></i>
+                            <span>낙동강 수질개선 및 부산경남 취수원 다변화 국정과제 실현 촉구</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-water-500 mt-1 text-xs"></i>
+                            <span>영향지역(합천·창녕 등) 및 수혜지역 시민단체 상호 소통 방문</span>
+                        </li>
+                    </ul>
+                    <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 text-xs text-slate-500">
+                        <strong class="text-slate-700">주요성과:</strong> 2025.07 서울 기자회견, 환경부 간담회, 맑은물 토론회 개최
+                    </div>
+                </div>
+
+                <!-- Program 2 -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-school"></i>
+                        </div>
+                        <span class="text-xs font-bold text-teal-600 bg-teal-50 px-3 py-1 rounded-full">시민 교육</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">2. 부산 맑은물 시민아카데미</h3>
+                    <ul class="space-y-2.5 text-slate-600 text-sm mb-6">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-teal-500 mt-1 text-xs"></i>
+                            <span>시민, 여성·소비자단체 활동가 대상 객관적 수돗물 정보 제공</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-teal-500 mt-1 text-xs"></i>
+                            <span>낙동강 녹조 방제, 미세플라스틱, PFAS 등 전문 강좌 편성</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-teal-500 mt-1 text-xs"></i>
+                            <span>미래세대를 위한 찾아가는 환경정의 수돗물 교육 추진</span>
+                        </li>
+                    </ul>
+                    <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 text-xs text-slate-500">
+                        <strong class="text-slate-700">참여인원:</strong> 2023년 305명 → 2024년 197명 → 2025년 173명 지식 나눔
+                    </div>
+                </div>
+
+                <!-- Program 3 -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-bullhorn"></i>
+                        </div>
+                        <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">현장 캠페인</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">3. 찾아가는 수돗물 홍보 캠페인</h3>
+                    <ul class="space-y-2.5 text-slate-600 text-sm mb-6">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-indigo-500 mt-1 text-xs"></i>
+                            <span>지구의 날, 환경한마당, 문화축제 현장 체험부스 운영</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-indigo-500 mt-1 text-xs"></i>
+                            <span>범시민 수돗물 인식 및 음용률 설문조사 실시</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-indigo-500 mt-1 text-xs"></i>
+                            <span>물절약과 탄소중립 실천을 결합한 유익한 거리 퍼레이드</span>
+                        </li>
+                    </ul>
+                    <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 text-xs text-slate-500">
+                        <strong class="text-slate-700">대면소통:</strong> 누적 26회 개최, 총 5,500여 명 시민 직접 참여
+                    </div>
+                </div>
+
+                <!-- Program 4 -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">온라인 플랫폼</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">4. &lt;부산수돗물 정보센터&gt; 플랫폼</h3>
+                    <ul class="space-y-2.5 text-slate-600 text-sm mb-6">
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                            <span>네이버 공식 블로그 기반 수돗물 가치 확산 쌍방향 소통</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                            <span>시민 눈높이 카드뉴스 제작 및 온라인 수돗물 정보 제공</span>
+                        </li>
+                        <li class="flex items-start gap-2">
+                            <i class="fa-solid fa-check text-emerald-500 mt-1 text-xs"></i>
+                            <span>매월 2,200여 명 대상 정기 뉴스레터 발송</span>
+                        </li>
+                    </ul>
+                    <div class="p-4 bg-slate-50 rounded-2xl border border-slate-100 text-xs text-slate-500">
+                        <strong class="text-slate-700">공식블로그:</strong> blog.naver.com/busanwater322
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CITIZEN ACADEMY SECTION -->
+    <section id="academy" class="py-20 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                <div>
+                    <span class="text-water-600 font-bold text-xs sm:text-sm tracking-wider uppercase bg-water-50 px-3.5 py-1.5 rounded-full border border-water-100">알기 쉬운 먹는물 배움터</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 mt-4">부산 맑은물 시민아카데미</h2>
+                </div>
+                <p class="text-slate-500 text-sm mt-3 md:mt-0 max-w-md">
+                    전문가 강의와 토론을 통해 수돗물의 안전성, 취수원 다변화, 환경정의를 체계적으로 배웁니다.
+                </p>
+            </div>
+
+            <!-- ACADEMY TABS & FILTER -->
+            <div class="flex flex-wrap gap-2 mb-8 border-b border-slate-200 pb-4" id="academyTabs">
+                <button onclick="filterAcademy('all')" class="academy-tab active bg-water-500 text-white font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition">전체 커리큘럼</button>
+                <button onclick="filterAcademy('water-policy')" class="academy-tab bg-slate-100 text-slate-600 font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl hover:bg-slate-200 transition">취수원 & 물정책</button>
+                <button onclick="filterAcademy('algae-health')" class="academy-tab bg-slate-100 text-slate-600 font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl hover:bg-slate-200 transition">녹조 & 신종 오염물질</button>
+                <button onclick="filterAcademy('eco-life')" class="academy-tab bg-slate-100 text-slate-600 font-semibold text-xs sm:text-sm px-5 py-2.5 rounded-xl hover:bg-slate-200 transition">탄소중립 & 수돗물 실천</button>
+            </div>
+
+            <!-- ACADEMY COURSES GRID -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="academyGrid">
+                <!-- Course Card 1 -->
+                <div class="academy-card bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-water-300 transition" data-category="water-policy">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold text-water-700 bg-water-100 px-3 py-1 rounded-md">정책 / 전략</span>
+                        <span class="text-xs text-slate-400">강의 1</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">부산시 취수원 다변화 전략과 지역 연대</h3>
+                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">
+                        합천 황강, 창녕 강변여과수를 활용한 맑은 물 확보 다변화 추진 경과와 영향지역 주민 소통 및 민관 거버넌스 과제를 다룹니다.
+                    </p>
+                    <div class="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-200/60">
+                        <span><i class="fa-regular fa-user mr-1"></i> 수자원 정책 전문가</span>
+                        <span class="font-medium text-water-600">수료증 발급</span>
+                    </div>
+                </div>
+
+                <!-- Course Card 2 -->
+                <div class="academy-card bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-water-300 transition" data-category="algae-health">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold text-amber-700 bg-amber-100 px-3 py-1 rounded-md">녹조 / 수질</span>
+                        <span class="text-xs text-slate-400">강의 2</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">4대강 사업 이후 낙동강 변화와 녹조 독소</h3>
+                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">
+                        남조류 번성의 원인과 마이크로시스틴 독소의 영향, 보 개방을 통한 낙동강 재자연화 및 원수 수질 복원 방안을 집중 조명합니다.
+                    </p>
+                    <div class="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-200/60">
+                        <span><i class="fa-regular fa-user mr-1"></i> 환경생태학 교수진</span>
+                        <span class="font-medium text-water-600">수료증 발급</span>
+                    </div>
+                </div>
+
+                <!-- Course Card 3 -->
+                <div class="academy-card bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-water-300 transition" data-category="algae-health">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold text-rose-700 bg-rose-100 px-3 py-1 rounded-md">신종 물질</span>
+                        <span class="text-xs text-slate-400">강의 3</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">낙동강 수계 미세플라스틱과 영원한 화학물질(PFAS)</h3>
+                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">
+                        산업 오염물질과 미세플라스틱의 동시 노출 실태를 점검하고, 부산 정수장의 고도정수처리 현황과 안전성 대책을 공부합니다.
+                    </p>
+                    <div class="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-200/60">
+                        <span><i class="fa-regular fa-user mr-1"></i> 보건환경 연구위원</span>
+                        <span class="font-medium text-water-600">수료증 발급</span>
+                    </div>
+                </div>
+
+                <!-- Course Card 4 -->
+                <div class="academy-card bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-water-300 transition" data-category="eco-life">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-md">탄소중립 / 음용</span>
+                        <span class="text-xs text-slate-400">강의 4</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">생활 속 물 절약과 공공재로서의 수돗물 가치</h3>
+                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">
+                        생수 용기 플라스틱 감소를 통한 탄소중립 실천과 수돗물 직접 음용률을 향상시키기 위한 해외 선진 모범 사례를 비교합니다.
+                    </p>
+                    <div class="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-200/60">
+                        <span><i class="fa-regular fa-user mr-1"></i> 소비자/환경 운동가</span>
+                        <span class="font-medium text-water-600">수료증 발급</span>
+                    </div>
+                </div>
+
+                <!-- Course Card 5 -->
+                <div class="academy-card bg-slate-50 rounded-2xl p-6 border border-slate-200/80 hover:border-water-300 transition" data-category="water-policy">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-xs font-bold text-water-700 bg-water-100 px-3 py-1 rounded-md">정책 / 미래</span>
+                        <span class="text-xs text-slate-400">강의 5</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">부산시 2025-2026 물정책 현황 및 시민 제안</h3>
+                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">
+                        부산광역시 물관리 정책 현안을 검토하고, 시민 원탁회의와 시민거버넌스를 통해 수립하는 시민주도형 물 정책 방향을 토론합니다.
+                    </p>
+                    <div class="flex items-center justify-between text-xs text-slate-500 pt-4 border-t border-slate-200/60">
+                        <span><i class="fa-regular fa-user mr-1"></i> 시민사회 리더</span>
+                        <span class="font-medium text-water-600">수료증 발급</span>
+                    </div>
+                </div>
+
+                <!-- CTA CARD -->
+                <div class="bg-gradient-to-br from-water-600 to-teal-700 rounded-2xl p-6 text-white flex flex-col justify-between shadow-lg">
+                    <div>
+                        <div class="inline-block bg-white/20 text-xs font-bold px-3 py-1 rounded-md mb-3">수강생 모집 중</div>
+                        <h3 class="text-xl font-bold mb-2">제6기 맑은물 시민아카데미 수강 신청</h3>
+                        <p class="text-xs text-sky-100 leading-relaxed mb-4">
+                            낙동강 수질개선과 깨끗한 수돗물에 관심 있는 부산 시민, 학생, NGO 활동가 누구나 참여 가능합니다. (수강료 무료)
+                        </p>
+                    </div>
+                    <button onclick="openModal('academyApplyModal')" class="w-full bg-white text-water-800 hover:bg-slate-100 font-bold py-3 rounded-xl transition text-sm text-center">
+                        <i class="fa-solid fa-paper-plane mr-1.5"></i> 무료 수강 신청하기
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMELINE & ACTIVITIES SECTION -->
+    <section id="timeline" class="py-20 bg-slate-900 text-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-teal-400 font-bold text-xs sm:text-sm tracking-wider uppercase bg-white/10 px-3.5 py-1.5 rounded-full border border-white/10">발로 뛴 실천 기록</span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-white mt-4 mb-4">주요 활동 타임라인 & 현장 성과</h2>
+                <p class="text-slate-400 text-sm sm:text-base">
+                    현장 탐방부터 용산 대통령실 정책 제안서 전달까지, 부산의 맑은물을 이루어가는 여정입니다.
+                </p>
+            </div>
+
+            <!-- TIMELINE LIST -->
+            <div class="max-w-4xl mx-auto relative border-l-2 border-water-500/40 ml-4 sm:ml-auto pl-6 sm:pl-10 space-y-12">
+                <!-- Timeline Item 1 -->
+                <div class="relative group">
+                    <div class="absolute -left-[31px] sm:-left-[47px] top-0 w-6 h-6 rounded-full bg-water-500 border-4 border-slate-900 group-hover:scale-125 transition"></div>
+                    <div class="bg-slate-800/80 rounded-2xl p-6 border border-slate-700">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="text-sm font-bold text-teal-400"><i class="fa-regular fa-calendar mr-1"></i> 2025년 12월 11일</span>
+                            <span class="text-xs bg-water-500/20 text-water-300 px-3 py-1 rounded-full border border-water-500/30">현장방문 & 토론회</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-2">의령·길곡 강변여과수 현장 방문 및 부산 맑은물 토론회</h3>
+                        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-3">
+                            의령 및 창녕 길곡 강변여과수 시설을 직접 방문·인프라를 확인하고, 전문가·행정·시민단체가 함께 모여 낙동강 원수 수질 개선 및 먹는물 정책의 구체적 대안을 논의했습니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 2 -->
+                <div class="relative group">
+                    <div class="absolute -left-[31px] sm:-left-[47px] top-0 w-6 h-6 rounded-full bg-teal-400 border-4 border-slate-900 group-hover:scale-125 transition"></div>
+                    <div class="bg-slate-800/80 rounded-2xl p-6 border border-slate-700">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="text-sm font-bold text-teal-400"><i class="fa-regular fa-calendar mr-1"></i> 2025년 7월 22일</span>
+                            <span class="text-xs bg-teal-500/20 text-teal-300 px-3 py-1 rounded-full border border-teal-500/30">서울 기자회견 & 정책제안</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-2">대통령비서실·국정기획위원회 정책제안서 전달 & 서울 기자회견</h3>
+                        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-3">
+                            서울 용산 대통령비서실 및 국정기획위원회를 방문하여 '낙동강 수질개선 및 취수원 다변화 국정과제 채택' 촉구 정책제안서를 전달하고 상경 기자회견을 가졌습니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 3 -->
+                <div class="relative group">
+                    <div class="absolute -left-[31px] sm:-left-[47px] top-0 w-6 h-6 rounded-full bg-sky-400 border-4 border-slate-900 group-hover:scale-125 transition"></div>
+                    <div class="bg-slate-800/80 rounded-2xl p-6 border border-slate-700">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="text-sm font-bold text-teal-400"><i class="fa-regular fa-calendar mr-1"></i> 2025년 7월 9일</span>
+                            <span class="text-xs bg-sky-500/20 text-sky-300 px-3 py-1 rounded-full border border-sky-500/30">환경부 소통</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-2">환경부 간담회 및 낙동강 녹조재앙 규탄 기자회견</h3>
+                        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-3">
+                            여름철 무더위로 급증하는 낙동강 녹조 독소 대책 마련과 안전한 상수원 확보를 위해 환경부 정책 담당자 간담회를 개최하고 녹조 해결 및 보 개방 촉구 성명을 발표했습니다.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Timeline Item 4 -->
+                <div class="relative group">
+                    <div class="absolute -left-[31px] sm:-left-[47px] top-0 w-6 h-6 rounded-full bg-indigo-400 border-4 border-slate-900 group-hover:scale-125 transition"></div>
+                    <div class="bg-slate-800/80 rounded-2xl p-6 border border-slate-700">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="text-sm font-bold text-teal-400"><i class="fa-regular fa-calendar mr-1"></i> 2023년 ~ 계속</span>
+                            <span class="text-xs bg-indigo-500/20 text-indigo-300 px-3 py-1 rounded-full border border-indigo-500/30">범시민 캠페인</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-2">세계 물의 날, 지구의 날 수돗물 체험부스 & 퍼레이드</h3>
+                        <p class="text-slate-300 text-xs sm:text-sm leading-relaxed mb-3">
+                            부산 시내 및 축제 현장에서 대면 홍보 부스를 운영하며 시민 5,500여 명 대상 음용률 설문조사와 블로그 &lt;부산수돗물 정보센터&gt; 온라인 소통을 적극 전개했습니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFO CENTER & CARD NEWS SECTION -->
+    <section id="info-center" class="py-20 bg-slate-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-r from-green-600 to-teal-700 rounded-3xl p-8 sm:p-12 text-white mb-16 shadow-xl relative overflow-hidden">
+                <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+                    <div class="max-w-2xl">
+                        <div class="inline-flex items-center gap-2 bg-white/20 text-white text-xs px-3 py-1 rounded-full font-bold mb-4">
+                            <i class="fa-solid fa-blog"></i> 공식 블로그 플랫폼
+                        </div>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold mb-4 leading-tight">&lt;부산수돗물 정보센터&gt;<br>온라인 소통관 운영</h2>
+                        <p class="text-green-100 text-sm sm:text-base leading-relaxed mb-6">
+                            수돗물에 대한 객관적 수질 데이터, 카드뉴스, 카드뉴스레터(월 2,200여 명 발송)를 통해 시민들과 실시간 다방향 소통을 이어나갑니다.
+                        </p>
+                        <a href="https://blog.naver.com/busanwater322" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white text-green-800 hover:bg-green-50 font-bold px-6 py-3.5 rounded-2xl shadow-md transition">
+                            <span>네이버 블로그 방문하기</span>
+                            <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+                    <div class="w-full lg:w-auto bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-6 text-center shrink-0">
+                        <i class="fa-solid fa-mobile-screen-button text-5xl text-teal-200 mb-3"></i>
+                        <div class="text-sm font-bold">blog.naver.com/busanwater322</div>
+                        <p class="text-xs text-green-100 mt-1">네이버 검색: "부산수돗물 정보센터"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD NEWS & ARTICLES GRID -->
+            <div class="mb-8 flex justify-between items-end">
+                <div>
+                    <span class="text-water-600 font-bold text-xs uppercase">카드뉴스 & 수돗물 정보</span>
+                    <h3 class="text-2xl font-bold text-slate-900 mt-1">한눈에 보는 맑은물 소식</h3>
+                </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Article 1 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg transition">
+                    <div class="h-44 bg-slate-200 relative flex items-center justify-center bg-gradient-to-br from-sky-400 to-water-600 text-white">
+                        <i class="fa-solid fa-droplet text-6xl opacity-30"></i>
+                        <span class="absolute top-4 left-4 bg-slate-900/70 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-md">카드뉴스</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-slate-900 text-base mb-2 hover:text-water-600 transition">수돗물 직접 음용률을 높이는 생활 속 작은 습관</h4>
+                        <p class="text-slate-600 text-xs line-clamp-2 leading-relaxed mb-4">
+                            생수 플라스틱 병 소비를 줄이고 탄소중립에 이바지하는 안전한 수돗물 음용 가이드.
+                        </p>
+                        <div class="flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-slate-100">
+                            <span>부산수돗물정보센터</span>
+                            <span>2025.11</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Article 2 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg transition">
+                    <div class="h-44 bg-slate-200 relative flex items-center justify-center bg-gradient-to-br from-teal-400 to-emerald-600 text-white">
+                        <i class="fa-solid fa-water text-6xl opacity-30"></i>
+                        <span class="absolute top-4 left-4 bg-slate-900/70 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-md">수질 분석</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-slate-900 text-base mb-2 hover:text-water-600 transition">낙동강 녹조 발생 메커니즘과 고도정수처리 과정</h4>
+                        <p class="text-slate-600 text-xs line-clamp-2 leading-relaxed mb-4">
+                            여름철 녹조독소(마이크로시스틴)를 완벽 제거하기 위한 정수장의 오존 처리 및 숯 활성탄 공정의 이해.
+                        </p>
+                        <div class="flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-slate-100">
+                            <span>부산수돗물정보센터</span>
+                            <span>2025.08</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Article 3 -->
+                <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg transition">
+                    <div class="h-44 bg-slate-200 relative flex items-center justify-center bg-gradient-to-br from-indigo-400 to-sky-700 text-white">
+                        <i class="fa-solid fa-handshake-angle text-6xl opacity-30"></i>
+                        <span class="absolute top-4 left-4 bg-slate-900/70 backdrop-blur-sm text-white text-[11px] font-bold px-2.5 py-1 rounded-md">정책 제안</span>
+                    </div>
+                    <div class="p-6">
+                        <h4 class="font-bold text-slate-900 text-base mb-2 hover:text-water-600 transition">합천·창녕 주민과 함께하는 맑은물 상생 협력</h4>
+                        <p class="text-slate-600 text-xs line-clamp-2 leading-relaxed mb-4">
+                            취수원 다변화 추진 시 취수 지역 주민 피해 최소화 및 우려 해소를 위한 민간 차원의 소통 방문 리포트.
+                        </p>
+                        <div class="flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-slate-100">
+                            <span>부산수돗물정보센터</span>
+                            <span>2025.06</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GOVERNANCE & PARTNERS SECTION -->
+    <section class="py-16 bg-white border-t border-slate-200">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h3 class="text-xs sm:text-sm font-bold text-slate-400 uppercase tracking-widest mb-8">연대와 협력 - 연계 네트워크 단체</h3>
+            <div class="flex flex-wrap justify-center items-center gap-6 sm:gap-10 text-slate-600 font-semibold text-xs sm:text-sm">
+                <span class="bg-slate-100 hover:bg-water-50 hover:text-water-700 px-4 py-2.5 rounded-xl border border-slate-200 transition">부산맑은물범시민대책협의회</span>
+                <span class="bg-slate-100 hover:bg-water-50 hover:text-water-700 px-4 py-2.5 rounded-xl border border-slate-200 transition">부산하천살리기시민운동본부</span>
+                <span class="bg-slate-100 hover:bg-water-50 hover:text-water-700 px-4 py-2.5 rounded-xl border border-slate-200 transition">낙동강네트워크</span>
+                <span class="bg-slate-100 hover:bg-water-50 hover:text-water-700 px-4 py-2.5 rounded-xl border border-slate-200 transition">먹는물네트워크</span>
+                <span class="bg-slate-100 hover:bg-water-50 hover:text-water-700 px-4 py-2.5 rounded-xl border border-slate-200 transition">한국강살리기네트워크</span>
+                <span class="bg-slate-100 hover:bg-water-50 hover:text-water-700 px-4 py-2.5 rounded-xl border border-slate-200 transition">부산광역시 민관거버넌스</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER SUBSCRIBE -->
+    <section class="py-16 bg-water-900 text-white relative overflow-hidden">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center max-w-2xl">
+            <i class="fa-regular fa-envelope-open text-4xl text-sky-300 mb-4 inline-block"></i>
+            <h2 class="text-2xl sm:text-3xl font-bold mb-3">월간 &lt;부산 맑은물 뉴스레터&gt; 구독하기</h2>
+            <p class="text-slate-300 text-xs sm:text-sm mb-8 leading-relaxed">
+                매월 2,200여 명의 부산시민이 수돗물 수질 정보, 아카데미 소식, 낙동강 현장 리포트를 이메일로 받아보고 계십니다.
+            </p>
+            <form onsubmit="handleSubscribe(event)" class="flex flex-col sm:flex-row gap-2 max-w-md mx-auto">
+                <input type="email" required placeholder="이메일 주소를 입력하세요" class="flex-1 px-5 py-3.5 rounded-xl text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-water-400">
+                <button type="submit" class="bg-water-500 hover:bg-water-400 font-bold px-6 py-3.5 rounded-xl text-sm transition shrink-0">
+                    구독 신청
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800 text-xs sm:text-sm">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-8 h-8 rounded-xl bg-water-500 flex items-center justify-center text-white text-base">
+                            <i class="fa-solid fa-droplet"></i>
+                        </div>
+                        <span class="text-lg font-bold text-white tracking-tight">부산맑은물범시민대책위원회</span>
+                    </div>
+                    <p class="text-slate-400 leading-relaxed max-w-md mb-4 text-xs">
+                        부산시민의 안전하고 깨끗한 먹는물 확보, 낙동강 수질개선 및 수돗물에 대한 객관적 정보 제공을 위해 연대하는 범시민 시민사회 거버넌스 단체입니다.
+                    </p>
+                    <div class="text-xs text-slate-500 space-y-1">
+                        <p>사업분야: 낙동강 수질개선 · 취수원 다변화 · 부산맑은물 시민아카데미 · 수돗물정보센터</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4 text-sm">바로가기 Menu</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#about" class="hover:text-white transition">위원회 소개</a></li>
+                        <li><a href="#reality" class="hover:text-white transition">낙동강 현황</a></li>
+                        <li><a href="#projects" class="hover:text-white transition">주요 4대 사업</a></li>
+                        <li><a href="#academy" class="hover:text-white transition">시민아카데미 신청</a></li>
+                        <li><a href="#info-center" class="hover:text-white transition">부산수돗물 정보센터</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4 text-sm">소통 및 채널</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li>
+                            <a href="https://blog.naver.com/busanwater322" target="_blank" class="hover:text-green-400 transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-blog text-green-500"></i> 네이버 공식 블로그
+                            </a>
+                        </li>
+                        <li class="text-slate-400">대상지: 낙동강 대유역 및 부산 수계</li>
+                        <li class="text-slate-400">주요주체: 주민주도 · 시민단체 · 행정</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+                <p>© 2026 부산맑은물범시민대책위원회. All rights reserved.</p>
+                <div class="flex gap-4">
+                    <a href="#" onclick="openModal('privacyModal'); return false;" class="hover:text-slate-300">개인정보처리방침</a>
+                    <a href="https://blog.naver.com/busanwater322" target="_blank" class="hover:text-slate-300">네이버 블로그</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL 1: ACADEMY APPLICATION -->
+    <div id="academyApplyModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="closeModal('academyApplyModal')" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-water-100 text-water-600 flex items-center justify-center text-xl mx-auto mb-3">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900">맑은물 시민아카데미 수강 신청</h3>
+                <p class="text-xs text-slate-500 mt-1">무료 수강 / 과정 수료 시 수료증 발급</p>
+            </div>
+            <form onsubmit="handleFormSubmit(event, 'academyApplyModal', '시민아카데미 수강 신청이 완료되었습니다!')" class="space-y-4 text-sm">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">성명</label>
+                    <input type="text" required placeholder="홍길동" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-water-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">연락처</label>
+                    <input type="tel" required placeholder="010-0000-0000" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-water-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">소속 (시민/단체/학생 등)</label>
+                    <input type="text" placeholder="예: 부산시민, 환경단체 활동가" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-water-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">관심 분야</label>
+                    <select class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-water-500">
+                        <option>낙동강 수질개선 및 취수원 다변화</option>
+                        <option>낙동강 녹조 및 신종오염물질</option>
+                        <option>수돗물 음용 및 탄소중립 실천</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-water-500 hover:bg-water-600 text-white font-bold py-3.5 rounded-xl transition text-sm mt-2">
+                    신청서 제출하기
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: PETITION SIGNATURE -->
+    <div id="petitionModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="closeModal('petitionModal')" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-600 flex items-center justify-center text-xl mx-auto mb-3">
+                    <i class="fa-solid fa-signature"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900">낙동강 수질개선 범시민 서명</h3>
+                <p class="text-xs text-slate-500 mt-1">부산 맑은물 확보 국정과제 채택 지지 서명</p>
+            </div>
+            <form onsubmit="handleFormSubmit(event, 'petitionModal', '서명해 주셔서 감사합니다! 맑은물 확보에 큰 힘이 됩니다.')" class="space-y-4 text-sm">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">성명</label>
+                    <input type="text" required placeholder="홍길동" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-water-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">거주 구·군 (부산시)</label>
+                    <input type="text" placeholder="예: 부산 금정구" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-water-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">한마디 메시지</label>
+                    <textarea rows="2" placeholder="낙동강 원수 수질개선과 안전한 수돗물 공급을 응원합니다." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-water-500"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3.5 rounded-xl transition text-sm mt-2">
+                    서명 참여하기
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: CITIZEN JOIN -->
+    <div id="joinModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="closeModal('joinModal')" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-xl mx-auto mb-3">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-900">대책위원회 시민 회원 참여</h3>
+                <p class="text-xs text-slate-500 mt-1">부산 맑은물 확보를 위한 서포터즈 및 봉사 참여</p>
+            </div>
+            <form onsubmit="handleFormSubmit(event, 'joinModal', '시민 참여 신청이 등록되었습니다!')" class="space-y-4 text-sm">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">성명</label>
+                    <input type="text" required placeholder="홍길동" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-water-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">이메일</label>
+                    <input type="email" required placeholder="example@email.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-water-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">참여 희망 활동</label>
+                    <div class="space-y-1.5 text-xs text-slate-600">
+                        <label class="flex items-center gap-2"><input type="checkbox" checked class="rounded text-water-500"> 수돗물 정보센터 카드뉴스 홍보</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" class="rounded text-water-500"> 현장 체험부스 운영 봉사</label>
+                        <label class="flex items-center gap-2"><input type="checkbox" class="rounded text-water-500"> 시민아카데미 참여 및 토론</label>
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3.5 rounded-xl transition text-sm mt-2">
+                    회원가입 및 참여 신청
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 flex items-center gap-3 transition-all duration-300 transform translate-y-20 opacity-0 pointer-events-none">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+        <span id="toastMessage" class="text-xs sm:text-sm font-medium"></span>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking nav links
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Modal Controls
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if(modal) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if(modal) {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Close modal when clicking outside contents
+        window.addEventListener('click', (e) => {
+            ['academyApplyModal', 'petitionModal', 'joinModal'].forEach(id => {
+                const modal = document.getElementById(id);
+                if (e.target === modal) {
+                    closeModal(id);
+                }
+            });
+        });
+
+        // Toast Notification System (replaces alert())
+        function showToast(message, isSuccess = true) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastMessage.textContent = message;
+            if(isSuccess) {
+                toastIcon.className = "fa-solid fa-circle-check text-emerald-400 text-lg";
+            } else {
+                toastIcon.className = "fa-solid fa-triangle-exclamation text-amber-400 text-lg";
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3500);
+        }
+
+        // Form Submit Handlers
+        function handleFormSubmit(event, modalId, successMsg) {
+            event.preventDefault();
+            closeModal(modalId);
+            showToast(successMsg);
+            event.target.reset();
+        }
+
+        function handleSubscribe(event) {
+            event.preventDefault();
+            showToast("뉴스레터 구독이 성공적으로 완료되었습니다!");
+            event.target.reset();
+        }
+
+        // Academy Category Filtering
+        function filterAcademy(category) {
+            const cards = document.querySelectorAll('.academy-card');
+            const buttons = document.querySelectorAll('.academy-tab');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-water-500', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+
+            event.currentTarget.classList.remove('bg-slate-100', 'text-slate-600');
+            event.currentTarget.classList.add('bg-water-500', 'text-white');
+
+            cards.forEach(card => {
+                if(category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
